@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  --bg-primary: light-dark(#f8fafc, #070a12);
+  --bg-secondary: light-dark(#f1f5f9, #0d1222);
+  --bg-tertiary: light-dark(#e2e8f0, #131b2e);
+  --bg-elevated: light-dark(rgba(255, 255, 255, 0.88), rgba(16, 23, 42, 0.74));
+  --bg-glass-strong: light-dark(rgba(255, 255, 255, 0.94), rgba(11, 16, 30, 0.92));
+
+  --border-subtle: light-dark(rgba(15, 23, 42, 0.12), rgba(148, 163, 184, 0.16));
+  --border-accent: light-dark(rgba(37, 99, 235, 0.35), rgba(0, 242, 254, 0.42));
+  --border-focus: light-dark(#1d4ed8, #00f2fe);
+
+  --text-main: light-dark(#0f172a, #f1f5f9);
+  --text-secondary: light-dark(#334155, #cbd5e1);
+  --text-muted: light-dark(#475569, #94a3b8);
+  --text-dim: light-dark(#64748b, #7c8da6);
+
+  --accent-cyan: light-dark(#0369a1, #00f2fe);
+  --accent-blue: light-dark(#1d4ed8, #4facfe);
+  --accent-purple: light-dark(#6d28d9, #a855f7);
+  --accent-emerald: light-dark(#047857, #10b981);
+
+  --accent-soft-cyan: light-dark(rgba(3, 105, 161, 0.1), rgba(0, 242, 254, 0.11));
+  --accent-soft-blue: light-dark(rgba(29, 78, 216, 0.1), rgba(79, 172, 254, 0.12));
+  --accent-soft-purple: light-dark(rgba(109, 40, 217, 0.1), rgba(168, 85, 247, 0.14));
+  --accent-soft-emerald: light-dark(rgba(4, 120, 87, 0.1), rgba(16, 185, 129, 0.14));
+
+  --danger-text: light-dark(#b91c1c, #fca5a5);
+  --danger-bg: light-dark(#fef2f2, rgba(127, 29, 29, 0.28));
+  --danger-border: light-dark(#dc2626, #f87171);
+
+  --success-text: light-dark(#047857, #6ee7b7);
+  --success-border: light-dark(#059669, #34d399);
+
+  --shadow-card: light-dark(
+    0 10px 30px -10px rgba(15, 23, 42, 0.08),
+    0 18px 40px -15px rgba(0, 0, 0, 0.55)
+  );
+  --glow-cyan: light-dark(
+    0 10px 26px -8px rgba(3, 105, 161, 0.28),
+    0 0 28px rgba(0, 242, 254, 0.22)
+  );
+
+  --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-heading: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --scrollbar-track: light-dark(#e2e8f0, #0d1222);
+  --scrollbar-thumb: light-dark(#64748b, #3b4b6b);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  accent-color: var(--accent-blue);
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-main);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  line-height: 1.65;
+  overflow-x: clip;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+/* Visually hidden utility keeping content in accessibility tree */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* High-contrast accessible focus ring */
+:focus-visible {
+  outline: 2.5px solid var(--border-focus);
+  outline-offset: 3px;
+}
+
+/* Glassmorphic surface */
+.glass-panel {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-panel-hover {
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: var(--border-accent);
+  box-shadow: var(--glow-cyan);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glass-panel-hover:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* Subtle gradient text */
+.gradient-text {
+  background: linear-gradient(125deg, var(--accent-cyan) 0%, var(--accent-blue) 48%, var(--accent-purple) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Form validation after interaction (:user-invalid) */
+.field-control {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  font-size: max(1rem, 1em);
+  border-radius: 0.75rem;
+  background-color: var(--bg-secondary);
+  color: var(--text-main);
+  border: 1.5px solid var(--border-subtle);
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.field-control::placeholder {
+  color: var(--text-dim);
+}
+
+.field-control:focus {
+  border-color: var(--border-focus);
+}
+
+.field-control:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--danger-border);
+  background-color: var(--danger-bg);
+}
+
+.field-control:is(:user-valid, .user-valid-fallback) {
+  border-color: var(--success-border);
+}
+
+.field-error-msg {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--danger-text);
+}
+
+.field-control:is(:user-invalid, .user-invalid-fallback) + .field-error-msg {
+  display: flex;
+}
+
+/* Cursor blink for terminal role line */
+@keyframes cursorBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cursor-blink {
+    animation: cursorBlink 1.05s step-end infinite;
+  }
+}
+
+/* Subtle orbit badge float */
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .float-slow {
+    animation: gentleFloat 5s ease-in-out infinite;
+  }
+  .float-slow-delayed {
+    animation: gentleFloat 5.6s ease-in-out 1.4s infinite;
+  }
+}
+
+/* Windows High Contrast / Forced Colors support */
+@media (forced-colors: active) {
+  .glass-panel {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+  .gradient-text {
+    background: none;
+    color: CanvasText;
+  }
+  [aria-current="page"] {
+    outline: 2px solid Highlight;
+  }
+}

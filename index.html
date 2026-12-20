@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <script>
+      try {
+        var saved = localStorage.getItem('color-scheme');
+        if (saved === 'light' || saved === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+        }
+      } catch (e) {}
+    </script>
+    <title>Aliza Asad | Associate Software Engineer &amp; Full-Stack MERN Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Aliza Asad — Associate Software Engineer and Full-Stack MERN Developer based in Lahore, Pakistan. Experienced in FBR e-invoicing integration, multi-tenant SaaS architecture, enterprise web systems, and blockchain voting platforms."
+    />
+    <meta
+      name="keywords"
+      content="Aliza Asad, Associate Software Engineer, Full-Stack MERN Developer, React, Node.js, TypeScript, Multi-Tenant SaaS, FBR IRIS Integration, UET Lahore, Lahore Software Engineer"
+    />
+    <meta name="author" content="Aliza Asad" />
+    <meta property="og:title" content="Aliza Asad | Associate Software Engineer & Full-Stack MERN Developer" />
+    <meta
+      property="og:description"
+      content="Building scalable web applications, multi-tenant SaaS platforms, FBR e-invoicing integrations, and production-ready software experiences."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a12'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%234facfe' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='26' fill='%2300f2fe'%3EAA%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
